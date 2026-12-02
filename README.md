@@ -52,7 +52,15 @@ npm test -- --ui
 npm run report
 ```
 
-В исходном tests/empty-login.spec.js оставлен throw с сообщением TODO. До реализации сценария запуск завершится этой ошибкой. Замените заготовку своим тестом и удалите throw.
+Проверка независимости тестов:
+
+```bash
+npm test -- tests/practice
+npm test -- tests/practice -g "пустая форма"
+npm test -- tests/practice -g "вход через API"
+npm test -- tests/practice -g "регистрация через форму"
+npm test -- tests/practice --repeat-each=3
+```
 
 При падении Playwright сохраняет screenshot и trace в test-results. В HTML-отчёте можно открыть trace; локально его также можно посмотреть командой `npx playwright show-trace`, указав путь к trace.zip. Результаты запусков и данные сессии исключены из Git.
 
